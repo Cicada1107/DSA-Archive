@@ -7,7 +7,6 @@ private:
             ans += (x%10);
             x/=10;
         }
-        // cout<<x<<"-> "<<ans<<endl;
         return ans;
     }
 
@@ -19,7 +18,6 @@ public:
         }
 
         for(auto it: nums){
-            cout<<it<<"-> "<<rev(it)<<endl;
             if(s.find(rev(it)) == s.end()){
                 return it;
             }
