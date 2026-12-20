@@ -16,17 +16,12 @@ public:
     long long countPairs(vector<int>& nums, int d) {
         int n = nums.size();
         unordered_map<ll, ll> freq;
-        vector<ll> ds(n, 0);
-
-        for(int i=0; i<n; i++){
-            ds[i] = digSum(nums[i]);
-        }
 
         ll cnt = 0;
         for(int i=d; i<n; i++){
-            ll curr = ds[i];
+            ll curr = digSum(nums[i]);
 
-            freq[ds[i-d]]++;
+            freq[digSum(nums[i-d])]++;
             cnt += freq[curr];
         }
 
